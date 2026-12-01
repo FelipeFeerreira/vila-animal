@@ -64,7 +64,7 @@ estrutura, nunca texto, cor ou logo. Figma não foi usado.
 | Overflow horizontal | 0 px em 320/390/768/1280/1440, nas duas páginas |
 | Alvos de toque < 44×44 | 0 |
 | Contraste corpo sobre creme | 15,29:1 (acento 5,88:1; secundário 5,43:1; rótulo mono 4,96:1) |
-| Testes | 32/32 |
+| Testes | 33/33 |
 | Duplicata de horário | recusada (`ocupado`) e o botão fica travado com o rótulo "ocupado" |
 | Contraste (novos textos) | sálvia sobre creme-2 5,36:1 · tinta 72% sobre cartão 6,43:1 · sobre creme-2 5,99:1 |
 | Peso de CSS/JS | home sem contar imagem: +4,2 KB sobre a versão anterior (CSS +3,0 · JS +1,1) |

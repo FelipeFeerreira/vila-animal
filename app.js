@@ -96,6 +96,7 @@ function pintarVets() {
             'srcset="' + escapar(v.foto) + '-400.jpg 400w, ' + escapar(v.foto) + '-800.jpg 800w" ' +
             'sizes="(max-width: 900px) 92vw, 260px" width="800" height="600" ' +
             'loading="lazy" decoding="async" alt="' + escapar(v.fotoAlt) + '">' +
+          '<figcaption class="vet-foto-legenda">registro ilustrativo</figcaption>' +
         "</figure>" +
         '<div class="vet-corpo">' +
           '<h3 class="vet-nome">' + escapar(v.nome) + "</h3>" +

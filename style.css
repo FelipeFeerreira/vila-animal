@@ -311,8 +311,12 @@ img { max-width: 100%; }
   object-fit: cover; border-radius: var(--raio-pequeno);
   background: var(--paper-2);
 }
-.vet-nome { font-size: 1.4rem; }
-.vet-dado {
+.vet-foto-legenda {
+  display: block; margin-top: 8px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-55);
+}
+.vet-nome { font-size: 1.4rem; }.vet-dado {
   margin: 6px 0 0; font-family: var(--font-mono);
   font-size: var(--fs-mono-xs); color: var(--ink-70);
 }
