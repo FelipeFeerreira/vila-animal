@@ -16,7 +16,7 @@ Protótipo de site para clínicas veterinárias no Brasil: cada profissional tem
 | `triagem.js` | sintoma → especialidade; emergência vence; espécie exótica é porta dura |
 | `app.js` | liga tela, marcação e triagem |
 | `painel.js` | resumo e leads |
-| `testes/` | `agenda.test.mjs` e `triagem.test.mjs` (`node --test testes/`) |
+| `testes/` | `agenda.test.mjs` e `triagem.test.mjs` (`npm test`) |
 | `tools-medir.mjs` | mede overflow, alvo menor que 44×44 e imagem quebrada |
 
 Sem build, sem framework, sem dependência: abrir `index.html` basta.

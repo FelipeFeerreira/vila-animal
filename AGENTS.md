@@ -20,6 +20,6 @@ Inspiração estrutural: `FelipeFeerreira/bloom-wellness` (marcação, painel de
 ## Conferir antes de publicar
 
 ```bash
-node --test testes/          # 24/24
+npm test                     # 24/24 (24 testes: 11 de agenda, 13 de triagem)
 node tools-medir.mjs "file://$PWD/"   # overflow 0 e below44 [] em 320/390/768/1280/1440
 ```
