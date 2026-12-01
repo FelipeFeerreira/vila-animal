@@ -19,9 +19,10 @@
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#atende">01 quem atende</a>
-      <a href="#triagem">02 triagem</a>
-      <a href="#agenda">03 agenda</a>
-      <a href="painel.html">04 painel</a>
+      <a href="#casos">02 casos</a>
+      <a href="#triagem">03 triagem</a>
+      <a href="#agenda">04 agenda</a>
+      <a href="#duvidas">05 dúvidas</a>
     </nav>
     <a class="btn btn-cheio btn-barra" href="#agenda">Marcar consulta</a>
   </div>
@@ -60,6 +61,17 @@
     </aside>
   </section>
 
+  <section class="confianca" aria-labelledby="confianca-titulo">
+    <div class="confianca-in">
+      <h2 id="confianca-titulo" class="confianca-titulo">Por que dá para confiar na ficha</h2>
+      <dl id="confiancaLista" class="confianca-lista"></dl>
+      <p class="confianca-aviso">
+        Clínica fictícia: responsável técnico, anos, atendimentos, convênio e avaliação
+        são <strong>exemplos de demonstração</strong>, não registros reais.
+      </p>
+    </div>
+  </section>
+
   <section id="atende" class="secao" aria-labelledby="atende-titulo">
     <p class="numeral" aria-hidden="true">01</p>
     <div class="secao-corpo">
@@ -69,8 +81,21 @@
     </div>
   </section>
 
-  <section id="triagem" class="secao" aria-labelledby="triagem-titulo">
+  <section id="casos" class="secao" aria-labelledby="casos-titulo">
     <p class="numeral" aria-hidden="true">02</p>
+    <div class="secao-corpo">
+      <h2 id="casos-titulo">Quem já passou por aqui</h2>
+      <p class="linha-fina">
+        Seis fichas de atendimento da clínica fictícia: o que o animal tinha, o que foi
+        feito, como saiu e quem atendeu. Não é depoimento e não é promessa de resultado —
+        cada caso é ilustrativo, escrito para mostrar o fluxo.
+      </p>
+      <ul id="casosLista" class="casos"></ul>
+    </div>
+  </section>
+
+  <section id="triagem" class="secao" aria-labelledby="triagem-titulo">
+    <p class="numeral" aria-hidden="true">03</p>
     <div class="secao-corpo">
       <h2 id="triagem-titulo">Triagem</h2>
       <p class="linha-fina">
@@ -95,7 +120,7 @@
   </section>
 
   <section id="agenda" class="secao" aria-labelledby="agenda-titulo">
-    <p class="numeral" aria-hidden="true">03</p>
+    <p class="numeral" aria-hidden="true">04</p>
     <div class="secao-corpo">
       <h2 id="agenda-titulo">Marcar horário</h2>
       <p class="linha-fina">Escolha o profissional, o dia e o horário. Horário ocupado aparece travado — a agenda não aceita dois no mesmo lugar.</p>
@@ -126,8 +151,17 @@
     </div>
   </section>
 
+  <section id="duvidas" class="secao" aria-labelledby="duvidas-titulo">
+    <p class="numeral" aria-hidden="true">05</p>
+    <div class="secao-corpo">
+      <h2 id="duvidas-titulo">Perguntas frequentes</h2>
+      <p class="linha-fina">O que mais perguntam antes de marcar — respondido sem diagnóstico e sem promessa.</p>
+      <div id="faqLista" class="faq"></div>
+    </div>
+  </section>
+
   <section class="secao" aria-labelledby="painel-titulo">
-    <p class="numeral" aria-hidden="true">04</p>
+    <p class="numeral" aria-hidden="true">06</p>
     <div class="secao-corpo">
       <h2 id="painel-titulo">Painel de leads</h2>
       <p class="linha-fina">
@@ -141,7 +175,7 @@
 
 <footer class="rodape">
   <p>Clínica Vila Animal · demonstração · nenhum dado é real</p>
-  <p><a href="painel.html">painel</a> · <a href="#topo">topo</a></p>
+  <p><a href="#duvidas">dúvidas</a> · <a href="painel.html">painel</a> · <a href="#topo">topo</a></p>
 </footer>
 
 <script src="data.js"></script>

@@ -5,6 +5,6 @@
   "description": "Demonstração de site veterinário: especialidade por profissional, agenda própria e triagem que encaminha. Sem build, HTML + CSS + JS puro.",
   "scripts": {
     "dev": "python3 -m http.server 8110",
-    "test": "node --test testes/agenda.test.mjs testes/triagem.test.mjs"
+    "test": "node --test testes/agenda.test.mjs testes/triagem.test.mjs testes/conteudo.test.mjs"
   }
 }

@@ -42,7 +42,23 @@ portfólio"*).
 - CRMV sempre com "(fictício)" e número `00.00x`.
 - Nunca usar nome, CRMV ou endereço de clínica real.
 
-## 3. Triagem: encaminha, não trata
+## 3. Casos atendidos e confiança: prova de fluxo, nunca prova de resultado
+
+- Cada caso (`CASOS` em `data.js`) é uma **ficha de atendimento**: pet, espécie/raça,
+  idade, motivo da vinda, o que foi feito, como saiu, mês/ano (`MM/AAAA`) e o
+  veterinário responsável, que precisa existir em `VETERINARIOS`.
+- Cada card leva o selo **"caso ilustrativo de demonstração"**, visível, não em tooltip.
+- Proibido: fala entre aspas atribuída a tutor, antes/depois com foto de animal real,
+  "cura garantida", percentual de sucesso clínico e qualquer número sem a marca de
+  exemplo na tela.
+- A faixa de confiança usa número redondo e declarado como exemplo; área é contada do
+  próprio `data.js`, não digitada à mão.
+- FAQ responde dúvida de chegada (emergência, castigo, vacina atrasada, preço,
+  convênio, gato, dois animais) e repete que a triagem não substitui consulta.
+- Testes em `testes/conteudo.test.mjs` guardam isso: marca de demonstração, `vetId`
+  válido, data no formato, ausência de aspas de tutor e de promessa de cura.
+
+## 4. Triagem: encaminha, não trata
 
 - Proibido: diagnóstico, prescrição, dose, promessa de cura, "é só", "não precisa ir".
 - Obrigatório: dizer em que sinais se baseou, dizer que não é diagnóstico e oferecer o

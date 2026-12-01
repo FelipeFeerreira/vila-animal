@@ -86,6 +86,162 @@ var VETS = [
   },
 ];
 
+/* ------------------------------------------- faixa de confiança (demonstração)
+   Estrutura inspirada no que clínica real publica (responsável técnico, números de
+   atendimento, convênio, emergência, avaliação). Todo número aqui é EXEMPLO: a
+   clínica não existe. A tela mostra o aviso junto — ver pintarConfianca() em app.js. */
+var CONFIANCA = [
+  {
+    rotulo: "responsável técnico",
+    valor: "Dra. Marina Alves · CRMV-SP 00.001 (fictício)",
+  },
+  {
+    rotulo: "em atendimento desde",
+    valor: "2017 · 9 anos (exemplo)",
+  },
+  {
+    rotulo: "atendimentos por mês",
+    valor: "320 consultas (exemplo)",
+  },
+  {
+    rotulo: "especialidades",
+    valor: ESPECIALIDADES.length + " áreas, de clínica geral a cardiologia",
+    conta: ESPECIALIDADES.length,
+  },
+  {
+    rotulo: "convênio e parcelamento",
+    valor: "reembolso de convênio (fictício) · cartão em até 3x (exemplo)",
+  },
+  {
+    rotulo: "emergência e horário",
+    valor: "seg a sáb, 8h às 19h · plantão noturno por telefone (fictício)",
+  },
+  {
+    rotulo: "avaliação declarada",
+    valor: "4,8 de 5 · 214 avaliações · 96% positivas (exemplo)",
+  },
+];
+
+/* -------------------------------------------------- casos já atendidos (ficha)
+   Escritos como ficha de atendimento, não como depoimento: sem fala de tutor,
+   sem aspas, sem promessa de cura. Cada linha é de uma clínica fictícia. */
+var CASOS = [
+  {
+    id: "c1",
+    pet: "Bento",
+    especie: "cão",
+    raca: "poodle",
+    idade: "9 anos",
+    motivo: "tosse ao subir escada e cansaço nos passeios",
+    feito: "ausculta, ecocardiograma e ajuste de peso com dieta",
+    saida: "tosse menos frequente; reavaliação cardíaca a cada 6 meses",
+    quando: "10/2026",
+    vetId: "clara",
+    demonstracao: true,
+  },
+  {
+    id: "c2",
+    pet: "Mel",
+    especie: "cadela",
+    raca: "shih-tzu",
+    idade: "6 anos",
+    motivo: "coceira nas patas e otite de repetição havia meses",
+    feito: "otoscopia, citologia de pele e dieta de eliminação por 8 semanas",
+    saida: "coceira controlada com banho semanal e dieta; retorno em 60 dias",
+    quando: "09/2026",
+    vetId: "rafael",
+    demonstracao: true,
+  },
+  {
+    id: "c3",
+    pet: "Nina",
+    especie: "gata",
+    raca: "sem raça definida",
+    idade: "12 anos",
+    motivo: "urinando fora da caixa e bebendo mais água que o normal",
+    feito: "consulta de 40 min, exame de sangue e de urina, ajuste de bebedouro e areia",
+    saida: "segue em acompanhamento de função renal a cada 90 dias",
+    quando: "08/2026",
+    vetId: "marina",
+    demonstracao: true,
+  },
+  {
+    id: "c4",
+    pet: "Thor",
+    especie: "cão",
+    raca: "labrador",
+    idade: "4 anos",
+    motivo: "mancando da pata traseira depois de correr no parque",
+    feito: "exame ortopédico, radiografia de joelho e bacia, repouso de 15 dias e fisioterapia",
+    saida: "voltou a apoiar a pata em 3 semanas; retorno para liberar corrida",
+    quando: "07/2026",
+    vetId: "beatriz",
+    demonstracao: true,
+  },
+  {
+    id: "c5",
+    pet: "Kiko",
+    especie: "ave",
+    raca: "calopsita",
+    idade: "3 anos",
+    motivo: "parou de comer e ficou com as penas eriçadas",
+    feito: "avaliação com balança, aquecimento em caixa climatizada e alimentação assistida",
+    saida: "voltou a comer no mesmo dia; alta com retorno marcado em 7 dias",
+    quando: "06/2026",
+    vetId: "otavio",
+    demonstracao: true,
+  },
+  {
+    id: "c6",
+    pet: "Amora",
+    especie: "gata",
+    raca: "sem raça definida",
+    idade: "2 anos",
+    motivo: "castração eletiva, sem queixa de saúde",
+    feito: "avaliação pré-operatória, castração e retorno em 10 dias",
+    saida: "alta no mesmo dia; retorno sem intercorrência",
+    quando: "05/2026",
+    vetId: "marina",
+    demonstracao: true,
+  },
+];
+
+/* ------------------------------------------------------------ perguntas frequentes */
+var FAQ = [
+  {
+    p: "Atendem emergência?",
+    r: "A clínica desta demonstração declara plantão noturno por telefone, de segunda a sábado, 8h às 19h. Na triagem, sinal de emergência tem prioridade sobre qualquer outro e cai em clínica geral. Aqui não existe atendimento real.",
+  },
+  {
+    p: "Com que idade posso castrar?",
+    r: "Idade e peso entram na avaliação pré-operatória, feita na consulta — o site não decide isso. A ficha de castração mostra o caminho: avaliação, cirurgia e retorno em 10 dias.",
+  },
+  {
+    p: "Meu animal está com a vacina atrasada. Começa tudo de novo?",
+    r: "Leve a carteira de vacinação. O protocolo depende da vacina e do tempo de atraso, e é definido na consulta; a triagem só encaminha para clínica geral.",
+  },
+  {
+    p: "Quanto custa a consulta?",
+    r: "Aqui não há preço real: os valores da faixa de confiança estão marcados como exemplo. Numa clínica de verdade o valor é informado antes da marcação.",
+  },
+  {
+    p: "Aceitam convênio e parcelamento?",
+    r: "A demonstração cita reembolso de convênio (fictício) e cartão em até 3x (exemplo). Confirme cobertura direto com a clínica antes de marcar.",
+  },
+  {
+    p: "Atendem gato?",
+    r: "Sim. Medicina de felinos é especialidade da casa, com sala separada e manejo de estresse felino. Na triagem, relato de gata urinando fora da caixa cai direto em felinos.",
+  },
+  {
+    p: "Posso levar dois animais na mesma consulta?",
+    r: "A grade reserva 40 minutos por animal. Para dois animais, marque dois horários: a agenda recusa dois no mesmo horário com o mesmo veterinário.",
+  },
+  {
+    p: "A triagem substitui a consulta?",
+    r: "Não. Ela reconhece os sinais do relato, diz qual especialidade atende e mostra o primeiro horário livre. Não é diagnóstico, não prescreve e não promete cura.",
+  },
+];
+
 /** 40 minutos por consulta. */
 var DURACAO_MIN = 40;
 

@@ -365,6 +365,54 @@ function pintarFormularioMarcar() {
   });
 }
 
+/* --------------------------------------------------- faixa de confiança */
+function pintarConfianca() {
+  var lista = document.getElementById("confiancaLista");
+  if (!lista || typeof CONFIANCA === "undefined") return;
+  lista.innerHTML = CONFIANCA.map(function (c) {
+    return "<div><dt>" + escapar(c.rotulo) + "</dt><dd>" + escapar(c.valor) + "</dd></div>";
+  }).join("");
+}
+
+/* ------------------------------------------------------- casos atendidos */
+function pintarCasos() {
+  var lista = document.getElementById("casosLista");
+  if (!lista || typeof CASOS === "undefined") return;
+  lista.innerHTML = CASOS.map(function (c) {
+    var vet = VETS.filter(function (v) { return v.id === c.vetId; })[0];
+    var quem = vet ? vet.nome : "sem responsável";
+    var area = vet ? nomeEspecialidade(vet.especialidade) : "—";
+    return (
+      '<li class="caso">' +
+        '<p class="caso-topo">FICHA · ' + escapar(c.quando) + "</p>" +
+        '<h3 class="caso-pet">' + escapar(c.pet) + "</h3>" +
+        '<p class="caso-dado">' + escapar(c.especie) + " · " + escapar(c.raca) + " · " + escapar(c.idade) + "</p>" +
+        '<dl class="caso-corpo">' +
+          "<div><dt>motivo da vinda</dt><dd>" + escapar(c.motivo) + "</dd></div>" +
+          "<div><dt>o que foi feito</dt><dd>" + escapar(c.feito) + "</dd></div>" +
+          "<div><dt>como saiu</dt><dd>" + escapar(c.saida) + "</dd></div>" +
+        "</dl>" +
+        '<p class="caso-quem">' + escapar(quem) + " · " + escapar(area) + "</p>" +
+        '<p class="caso-selo">caso ilustrativo de demonstração</p>' +
+      "</li>"
+    );
+  }).join("");
+}
+
+/* ---------------------------------------------------- perguntas frequentes */
+function pintarFaq() {
+  var alvo = document.getElementById("faqLista");
+  if (!alvo || typeof FAQ === "undefined") return;
+  alvo.innerHTML = FAQ.map(function (f, i) {
+    return (
+      "<details class=\"faq-item\"" + (i === 0 ? " open" : "") + ">" +
+        "<summary class=\"faq-p\">" + escapar(f.p) + "</summary>" +
+        '<p class="faq-r">' + escapar(f.r) + "</p>" +
+      "</details>"
+    );
+  }).join("");
+}
+
 function pintarTudo() {
   pintarFicha();
   pintarVets();
@@ -374,4 +422,7 @@ function pintarTudo() {
 
 pintarTriagem();
 pintarFormularioMarcar();
+pintarConfianca();
+pintarCasos();
+pintarFaq();
 pintarTudo();

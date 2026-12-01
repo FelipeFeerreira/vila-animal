@@ -27,7 +27,7 @@
   --paper-2: #f4ece1;
   --ink: #241f1a;
   --ink-70: rgba(36, 31, 26, .72);
-  --ink-55: rgba(36, 31, 26, .56);
+  --ink-55: rgba(36, 31, 26, .65);
   --line: rgba(36, 31, 26, .14);
   --line-strong: rgba(36, 31, 26, .3);
   --accent: #2f6b52;
@@ -375,6 +375,96 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
   margin: 0; font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--ink-70);
 }
 
+/* ------------------------------------------------------ faixa de confiança */
+.confianca {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.confianca-in {
+  max-width: var(--wrap); margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) var(--pad);
+}
+.confianca-titulo {
+  font-size: 1.15rem; margin: 0 0 18px; color: var(--ink);
+}
+.confianca-lista {
+  margin: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 26px;
+}
+.confianca-lista > div { border-top: 1px solid var(--line-strong); padding-top: 10px; }
+.confianca-lista dt {
+  font-family: var(--font-mono); font-size: var(--fs-mono-xs);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-70);
+  margin-bottom: 4px;
+}
+.confianca-lista dd { margin: 0; font-size: 1rem; line-height: 1.45; }
+.confianca-aviso {
+  margin: 20px 0 0; font-family: var(--font-mono); font-size: var(--fs-mono-xs);
+  color: var(--ink-70); line-height: 1.6; max-width: 76ch;
+}
+
+/* ---------------------------------------------------------- casos (fichas) */
+.casos {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.caso {
+  border: 1px solid var(--line); border-radius: var(--raio);
+  background: #fffdfa; padding: 22px 22px 18px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.caso-topo {
+  margin: 0; font-family: var(--font-mono); font-size: var(--fs-mono-xs);
+  letter-spacing: .12em; color: var(--ink-55);
+}
+.caso-pet { font-size: 1.35rem; line-height: 1.2; }
+.caso-dado {
+  margin: 0; font-family: var(--font-mono); font-size: var(--fs-mono-xs);
+  color: var(--ink-70);
+}
+.caso-corpo { margin: 14px 0 14px; }
+.caso-corpo > div { border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 9px; }
+.caso-corpo > div:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.caso-corpo dt {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-55);
+  margin-bottom: 2px;
+}
+.caso-corpo dd { margin: 0; font-size: .975rem; line-height: 1.5; }
+.caso-quem {
+  margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: var(--fs-mono-xs); color: var(--ink-70);
+}
+.caso-selo {
+  margin: 8px 0 0; align-self: flex-start;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-70);
+  border: 1px dashed var(--line-strong); border-radius: 999px; padding: 3px 9px;
+}
+
+/* ------------------------------------------------------------------- FAQ */
+.faq { max-width: 68ch; border-bottom: 1px solid var(--line); }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-p {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 12px 2px; cursor: pointer;
+  font-size: 1.0625rem; font-weight: 600; list-style: none;
+}
+.faq-p::-webkit-details-marker { display: none; }
+.faq-p::after {
+  content: "+"; margin-left: auto; font-family: var(--font-mono);
+  font-size: 1.1rem; color: var(--accent); font-weight: 400;
+}
+.faq-item[open] .faq-p::after { content: "–"; }
+.faq-p:hover { color: var(--accent); }
+.faq-r {
+  margin: 0 0 18px; padding-right: 24px;
+  color: var(--ink-70); line-height: 1.6;
+}
+
 /* --------------------------------------------------------------- estreito */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
@@ -382,6 +472,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
   .agenda-grade { grid-template-columns: 1fr; }
   .vet { grid-template-columns: 1fr; gap: 14px; }
   .vet-lado { justify-items: start; text-align: left; }
+  .confianca-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
@@ -392,6 +483,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
   .marcacao { grid-template-columns: 1fr; gap: 4px; }
   .secao-corpo h2 { display: block; }
   .numeral { display: block; margin-bottom: 6px; }
+  .confianca-lista { grid-template-columns: 1fr; gap: 14px; }
+  .caso { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,7 +9,7 @@ o fluxo. Não é atendimento veterinário e não substitui consulta.
 
 ```bash
 npm run dev          # python3 -m http.server 8110
-npm test             # 24 testes (agenda + triagem)
+npm test             # 32 testes (agenda + triagem + conteúdo)
 node tools-medir.mjs "file://$PWD/"   # mede 320/390/768/1280/1440 nas duas páginas
 ```
 
@@ -23,6 +23,9 @@ deste navegador.
 | Dados fictícios | `data.js` | 5 veterinários com especialidade, espécies atendidas e grade própria |
 | Agenda | `agenda.js` | grade de 40 min, **nunca dois horários iguais** no mesmo veterinário/dia/hora |
 | Triagem | `triagem.js` | regras sintoma → especialidade, emergência primeiro, sem diagnóstico |
+| Casos atendidos | `data.js` (`CASOS`) | 6 fichas de atendimento fictícias, marcadas "caso ilustrativo de demonstração" |
+| Faixa de confiança | `data.js` (`CONFIANCA`) | responsável técnico (CRMV fictício), anos, volume/mês, áreas, convênio, emergência, avaliação de exemplo |
+| Dúvidas | `index.html` | 8 perguntas frequentes em `details/summary` |
 | Página | `index.html` + `app.js` | triagem, agenda, marcação e confirmação |
 | Painel | `painel.html` + `painel.js` | leads (texto relatado, destino, urgência, se marcou) |
 | Medição | `tools-medir.mjs` | overflow e alvo de 44×44 por largura, via Chromium local |
@@ -44,12 +47,14 @@ deste navegador.
 |---|---|
 | Overflow horizontal | 0 px em 320/390/768/1280/1440, nas duas páginas |
 | Alvos de toque < 44×44 | 0 |
-| Contraste corpo sobre creme | 15,29:1 (acento 5,88:1; secundário 5,43:1) |
-| Testes | 24/24 |
+| Contraste corpo sobre creme | 15,29:1 (acento 5,88:1; secundário 5,43:1; rótulo mono 4,96:1) |
+| Testes | 32/32 |
 | Duplicata de horário | recusada (`ocupado`) e o botão fica travado com o rótulo "ocupado" |
 
 ## O que é fictício
 
 Clínica, nome, cidade, telefone, os 5 veterinários, os CRMV (numerados `00.001` a
-`00.005` e marcados "(fictício)"), a agenda semeada e os "pacientes de exemplo".
-Nenhum nome de clínica real foi usado.
+`00.005` e marcados "(fictício)"), a agenda semeada, os "pacientes de exemplo", os
+**6 casos atendidos**, os números da faixa de confiança (desde 2017, 320 consultas/mês,
+4,8/5 · 214 avaliações · 96%) e os horários de emergência. Nenhum nome de clínica real
+foi usado.
