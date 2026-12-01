@@ -91,13 +91,17 @@ function pintarVets() {
     }).join("");
     return (
       '<li class="vet">' +
-        '<div>' +
+        '<figure class="vet-foto">' +
+          '<img src="' + escapar(v.foto) + '-400.jpg" ' +
+            'srcset="' + escapar(v.foto) + '-400.jpg 400w, ' + escapar(v.foto) + '-800.jpg 800w" ' +
+            'sizes="(max-width: 900px) 92vw, 260px" width="800" height="600" ' +
+            'loading="lazy" decoding="async" alt="' + escapar(v.fotoAlt) + '">' +
+        "</figure>" +
+        '<div class="vet-corpo">' +
           '<h3 class="vet-nome">' + escapar(v.nome) + "</h3>" +
           '<p class="vet-dado">' + escapar(v.crmv) + " · " + v.anos + " anos</p>" +
-          '<p class="vet-frase">' + escapar(v.frase) + "</p>" +
-        "</div>" +
-        "<div>" +
           '<p class="vet-esp">' + escapar(nomeEspecialidade(v.especialidade)) + "</p>" +
+          '<p class="vet-frase">' + escapar(v.frase) + "</p>" +
           '<ul class="vet-tags"><li>atende ' + escapar(v.atende.join(", ")) + "</li>" + tags + "</ul>" +
         "</div>" +
         '<div class="vet-lado">' +
@@ -370,7 +374,15 @@ function pintarConfianca() {
   var lista = document.getElementById("confiancaLista");
   if (!lista || typeof CONFIANCA === "undefined") return;
   lista.innerHTML = CONFIANCA.map(function (c) {
-    return "<div><dt>" + escapar(c.rotulo) + "</dt><dd>" + escapar(c.valor) + "</dd></div>";
+    return (
+      '<div class="confianca-item">' +
+        "<dt>" + escapar(c.rotulo) + "</dt>" +
+        "<dd>" +
+          '<span class="confianca-numero">' + escapar(c.numero) + "</span>" +
+          '<span class="confianca-unidade">' + escapar(c.unidade) + "</span>" +
+        "</dd>" +
+      "</div>"
+    );
   }).join("");
 }
 
@@ -384,6 +396,14 @@ function pintarCasos() {
     var area = vet ? nomeEspecialidade(vet.especialidade) : "—";
     return (
       '<li class="caso">' +
+        '<figure class="caso-foto">' +
+          '<img src="' + escapar(c.foto) + '-400.jpg" ' +
+            'srcset="' + escapar(c.foto) + '-400.jpg 400w, ' + escapar(c.foto) + '-800.jpg 800w" ' +
+            'sizes="(max-width: 700px) 92vw, 380px" width="800" height="500" ' +
+            'loading="lazy" decoding="async" alt="' + escapar(c.fotoAlt) + '">' +
+          '<figcaption class="foto-legenda">foto ilustrativa</figcaption>' +
+        "</figure>" +
+        '<div class="caso-in">' +
         '<p class="caso-topo">FICHA · ' + escapar(c.quando) + "</p>" +
         '<h3 class="caso-pet">' + escapar(c.pet) + "</h3>" +
         '<p class="caso-dado">' + escapar(c.especie) + " · " + escapar(c.raca) + " · " + escapar(c.idade) + "</p>" +
@@ -394,6 +414,7 @@ function pintarCasos() {
         "</dl>" +
         '<p class="caso-quem">' + escapar(quem) + " · " + escapar(area) + "</p>" +
         '<p class="caso-selo">caso ilustrativo de demonstração</p>' +
+        "</div>" +
       "</li>"
     );
   }).join("");

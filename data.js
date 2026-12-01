@@ -21,6 +21,8 @@ var ESPECIALIDADES = [
 var VETS = [
   {
     id: "marina",
+    foto: "img/vet-marina",
+    fotoAlt: "Pessoa examinando um gato na mesa de atendimento — foto ilustrativa, não é a pessoa citada",
     nome: "Dra. Marina Alves",
     crmv: "CRMV-SP 00.001 (fictício)",
     especialidade: "geral",
@@ -34,6 +36,8 @@ var VETS = [
   },
   {
     id: "rafael",
+    foto: "img/vet-rafael",
+    fotoAlt: "Mãos examinando a orelha de um cão branco — foto ilustrativa, não é a pessoa citada",
     nome: "Dr. Rafael Nogueira",
     crmv: "CRMV-SP 00.002 (fictício)",
     especialidade: "dermato",
@@ -47,6 +51,8 @@ var VETS = [
   },
   {
     id: "beatriz",
+    foto: "img/vet-beatriz",
+    fotoAlt: "Pessoa sentada no chão da clínica com um cão no colo — foto ilustrativa, não é a pessoa citada",
     nome: "Dra. Beatriz Salles",
     crmv: "CRMV-SP 00.003 (fictício)",
     especialidade: "orto",
@@ -60,6 +66,8 @@ var VETS = [
   },
   {
     id: "otavio",
+    foto: "img/vet-otavio",
+    fotoAlt: "Calopsita pousada em um galho — foto ilustrativa da espécie atendida",
     nome: "Dr. Otávio Prado",
     crmv: "CRMV-SP 00.004 (fictício)",
     especialidade: "silvestres",
@@ -73,6 +81,8 @@ var VETS = [
   },
   {
     id: "clara",
+    foto: "img/vet-clara",
+    fotoAlt: "Veterinária auscultando um cão branco sobre a mesa — foto ilustrativa, não é a pessoa citada",
     nome: "Dra. Clara Ferreira",
     crmv: "CRMV-SP 00.005 (fictício)",
     especialidade: "cardio",
@@ -93,32 +103,43 @@ var VETS = [
 var CONFIANCA = [
   {
     rotulo: "responsável técnico",
-    valor: "Dra. Marina Alves · CRMV-SP 00.001 (fictício)",
+    numero: "00.001",
+    unidade: "CRMV-SP fictício · Dra. Marina Alves",
   },
   {
     rotulo: "em atendimento desde",
-    valor: "2017 · 9 anos (exemplo)",
+    numero: "2017",
+    unidade: "9 anos (exemplo)",
   },
   {
-    rotulo: "atendimentos por mês",
-    valor: "320 consultas (exemplo)",
+    rotulo: "consultas por mês",
+    numero: "320",
+    unidade: "na clínica fictícia (exemplo)",
+    nota: "exemplo",
   },
   {
     rotulo: "especialidades",
-    valor: ESPECIALIDADES.length + " áreas, de clínica geral a cardiologia",
+    numero: String(ESPECIALIDADES.length),
+    unidade: "áreas, de clínica geral a cardiologia",
     conta: ESPECIALIDADES.length,
   },
   {
-    rotulo: "convênio e parcelamento",
-    valor: "reembolso de convênio (fictício) · cartão em até 3x (exemplo)",
-  },
-  {
-    rotulo: "emergência e horário",
-    valor: "seg a sáb, 8h às 19h · plantão noturno por telefone (fictício)",
-  },
-  {
     rotulo: "avaliação declarada",
-    valor: "4,8 de 5 · 214 avaliações · 96% positivas (exemplo)",
+    numero: "4,8",
+    unidade: "de 5 · 214 avaliações · 96% positivas (exemplo)",
+    nota: "exemplo",
+  },
+  {
+    rotulo: "convênio e parcelamento",
+    numero: "3x",
+    unidade: "cartão (exemplo) · reembolso de convênio (fictício)",
+    nota: "exemplo",
+  },
+  {
+    rotulo: "emergência",
+    numero: "22h",
+    unidade: "plantão por telefone (fictício) · seg a sáb, 8h às 19h",
+    nota: "fictício",
   },
 ];
 
@@ -128,6 +149,8 @@ var CONFIANCA = [
 var CASOS = [
   {
     id: "c1",
+    foto: "img/caso-bento",
+    fotoAlt: "cão poodle branco sentado no chão — foto ilustrativa, não é o animal do caso",
     pet: "Bento",
     especie: "cão",
     raca: "poodle",
@@ -141,6 +164,8 @@ var CASOS = [
   },
   {
     id: "c2",
+    foto: "img/caso-mel",
+    fotoAlt: "cão shih-tzu deitado na grama — foto ilustrativa, não é o animal do caso",
     pet: "Mel",
     especie: "cadela",
     raca: "shih-tzu",
@@ -154,6 +179,8 @@ var CASOS = [
   },
   {
     id: "c3",
+    foto: "img/caso-nina",
+    fotoAlt: "gato tigrado olhando para a câmera — foto ilustrativa, não é o animal do caso",
     pet: "Nina",
     especie: "gata",
     raca: "sem raça definida",
@@ -167,6 +194,8 @@ var CASOS = [
   },
   {
     id: "c4",
+    foto: "img/caso-thor",
+    fotoAlt: "cão labrador claro andando em pátio — foto ilustrativa, não é o animal do caso",
     pet: "Thor",
     especie: "cão",
     raca: "labrador",
@@ -180,6 +209,8 @@ var CASOS = [
   },
   {
     id: "c5",
+    foto: "img/caso-kiko",
+    fotoAlt: "calopsitas pousadas em um galho — foto ilustrativa, não são as aves do caso",
     pet: "Kiko",
     especie: "ave",
     raca: "calopsita",
@@ -193,6 +224,8 @@ var CASOS = [
   },
   {
     id: "c6",
+    foto: "img/caso-amora",
+    fotoAlt: "gato cinza em close — foto ilustrativa, não é o animal do caso",
     pet: "Amora",
     especie: "gata",
     raca: "sem raça definida",

@@ -29,6 +29,22 @@ deste navegador.
 | Página | `index.html` + `app.js` | triagem, agenda, marcação e confirmação |
 | Painel | `painel.html` + `painel.js` | leads (texto relatado, destino, urgência, se marcou) |
 | Medição | `tools-medir.mjs` | overflow e alvo de 44×44 por largura, via Chromium local |
+| Imagens | `img/` + `CREDITS.md` | 12 fotos do Wikimedia Commons em 2 larguras, com autor e licença |
+
+## Imagens e créditos
+
+A estrutura veio de referência real (Bond Vet: hero com foto na primeira tela, faixa de
+utilidade em três cartões, CTA de marcar; Petlove: avaliação, CRMV do responsável, FAQ) —
+estrutura, nunca texto, cor ou logo. Figma não foi usado.
+
+| Peça | Como está |
+|---|---|
+| Fonte | Wikimedia Commons, licença livre verificável; cada arquivo com autor e licença em [`CREDITS.md`](CREDITS.md) |
+| Hero | `img/hero-800.jpg` / `hero-1600.jpg`, com `preload`, `srcset` e `fetchpriority="high"` |
+| Cards | 5 retratos de veterinário (400/800) e 6 fotos de caso (400/250 e 800/500), `loading="lazy"` |
+| Dimensão | todo `<img>` declara `width`/`height` (sem salto de layout) |
+| Peso | nenhum arquivo passa de 137 KB; 1,2 MB somando as 24 variantes |
+| Honestidade | toda foto é ilustrativa: pessoas e animais não são os citados, e a tela diz isso no `alt` e na legenda |
 
 ## Regras da triagem
 
@@ -50,6 +66,8 @@ deste navegador.
 | Contraste corpo sobre creme | 15,29:1 (acento 5,88:1; secundário 5,43:1; rótulo mono 4,96:1) |
 | Testes | 32/32 |
 | Duplicata de horário | recusada (`ocupado`) e o botão fica travado com o rótulo "ocupado" |
+| Contraste (novos textos) | sálvia sobre creme-2 5,36:1 · tinta 72% sobre cartão 6,43:1 · sobre creme-2 5,99:1 |
+| Peso de CSS/JS | home sem contar imagem: +4,2 KB sobre a versão anterior (CSS +3,0 · JS +1,1) |
 
 ## O que é fictício
 

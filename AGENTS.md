@@ -69,7 +69,28 @@ portfólio"*).
 - Sem chave de LLM: a triagem é por regras. Não inventar integração, não simular
   resposta de modelo.
 
-## 4. Agenda
+## 5. Estrutura e imagem: referência real, foto sempre ilustrativa
+
+Estrutura copiada de site de clínica real (medido em 01/12/2026), nunca texto, cor ou logo:
+
+| Referência | O que foi aproveitado | O que não foi |
+|---|---|---|
+| Bond Vet | hero com foto na primeira tela, faixa de utilidade em 3 cartões, CTA de marcar no topo fixo | texto, marca, paleta, foto da clínica |
+| Petlove | avaliação declarada, CRMV do responsável, especialista por área, FAQ | linguagem publicitária, nome, preço real |
+
+- A marca é a foto: hero com imagem e foto em cada card de veterinário e de caso.
+- **Toda foto é ilustrativa.** Nenhuma imagem é da clínica, do animal ou do profissional
+  citado; o `alt` e a legenda dizem isso. Foto de animal real nunca é apresentada como
+  prova de um caso clínico.
+- Fonte só com licença verificável (Wikimedia Commons nesta versão), com autor, licença e
+  link em `CREDITS.md`, e crédito discreto no rodapé. Nada de CDN de imagem.
+- Arquivo hospedado no repo, com 2 larguras, `width`/`height` declarados, `loading="lazy"`
+  nos cards e `preload` só no hero. Limite: 150 KB por arquivo.
+- Peso de CSS/JS da home: no máximo +30 KB em relação à versão anterior por rodada.
+- Um acento por seção; número grande só na faixa de confiança e sempre com a marca de
+  exemplo ao lado.
+
+## 6. Agenda
 
 - Grade de 40 minutos; um veterinário, um dia, um horário: **um** agendamento.
 - Recusa tem motivo com texto para a tela (`MOTIVO_TEXTO`).
@@ -77,16 +98,16 @@ portfólio"*).
 - Nunca apagar histórico de marcação para "liberar" horário: cancelar devolve o horário
   e a linha sai da lista só a pedido de quem marcou.
 
-## 5. Medir antes de dizer pronto
+## 7. Medir antes de dizer pronto
 
 ```bash
-npm test                              # 24 casos: agenda (11) + triagem (13)
+npm test                              # 33 casos: agenda (11) + triagem (13) + conteúdo (9)
 node tools-medir.mjs "file://$PWD/"   # 0 overflow e 0 alvo <44 em 5 larguras × 2 páginas
 ```
 
 Os números do README só mudam com medição nova; data junto.
 
-## 6. Limites
+## 8. Limites
 
 - Não publicar, não fazer deploy, não gastar chave de serviço pago sem o Felipe aprovar.
 - Não mexer no Bloom original, no portfólio, no PDV, no Polymathes nem no site de peças.

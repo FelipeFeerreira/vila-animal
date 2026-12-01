@@ -6,6 +6,7 @@
 <title>Clínica Vila Animal — demonstração de agendamento veterinário</title>
 <meta name="description" content="Demonstração de site veterinário: especialidade por profissional, agenda própria e triagem que encaminha para quem atende. Clínica, veterinários e CRMV são fictícios." />
 <link rel="icon" href="icone.svg" type="image/svg+xml" />
+<link rel="preload" as="image" href="img/hero-800.jpg" imagesrcset="img/hero-800.jpg 800w, img/hero-1600.jpg 1600w" imagesizes="(max-width: 900px) 92vw, 46vw" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -43,22 +44,53 @@
         aquele caso e mostra o horário livre dele. Sem senha, sem esperar no telefone.
       </p>
       <div class="hero-acoes">
-        <a class="btn btn-cheio" href="#triagem">Começar pela triagem</a>
-        <a class="btn btn-linha" href="#agenda">Ver a agenda</a>
+        <a class="btn btn-cheio" href="#agenda">Marcar consulta</a>
+        <a class="btn btn-linha" href="#triagem">Começar pela triagem</a>
       </div>
+      <p class="hero-nota">consulta de 40 min · 5 especialistas · agenda aberta nos próximos 7 dias</p>
     </div>
 
-    <aside class="ficha" aria-label="Ficha do dia">
-      <p class="ficha-topo">FICHA DO DIA</p>
-      <dl class="ficha-corpo">
-        <div><dt>especialistas</dt><dd>5</dd></div>
-        <div><dt>áreas</dt><dd>6</dd></div>
-        <div><dt>consulta</dt><dd>40 min</dd></div>
-        <div><dt>agenda</dt><dd id="fichaDias">7 dias</dd></div>
-        <div><dt>próximo livre</dt><dd id="fichaProximo">—</dd></div>
-      </dl>
-      <p class="ficha-pe">DEMONSTRAÇÃO · DADOS FICTÍCIOS</p>
-    </aside>
+    <figure class="hero-midia">
+      <img class="hero-foto"
+           src="img/hero-800.jpg"
+           srcset="img/hero-800.jpg 800w, img/hero-1600.jpg 1600w"
+           sizes="(max-width: 900px) 92vw, 46vw"
+           width="1600" height="900" decoding="async" fetchpriority="high"
+           alt="Veterinária e auxiliar examinam um cão com estetoscópio durante a consulta — foto ilustrativa, pessoas e clínica não são reais" />
+      <figcaption class="foto-legenda">foto ilustrativa · Wikimedia Commons</figcaption>
+
+      <aside class="ficha" aria-label="Ficha do dia">
+        <p class="ficha-topo">FICHA DO DIA</p>
+        <dl class="ficha-corpo">
+          <div><dt>especialistas</dt><dd>5</dd></div>
+          <div><dt>áreas</dt><dd>6</dd></div>
+          <div><dt>consulta</dt><dd>40 min</dd></div>
+          <div><dt>agenda</dt><dd id="fichaDias">7 dias</dd></div>
+          <div><dt>próximo livre</dt><dd id="fichaProximo">—</dd></div>
+        </dl>
+        <p class="ficha-pe">DEMONSTRAÇÃO · DADOS FICTÍCIOS</p>
+      </aside>
+    </figure>
+  </section>
+
+  <section class="utilidade" aria-label="Antes de marcar">
+    <ul class="utilidade-lista">
+      <li class="util-cartao">
+        <p class="util-topo">horário</p>
+        <p class="util-titulo">seg a sáb, 8h às 19h</p>
+        <p class="util-texto">Grade de 40 minutos por animal, com 5 especialistas e agenda própria.</p>
+      </li>
+      <li class="util-cartao util-urgente">
+        <p class="util-topo">emergência</p>
+        <p class="util-titulo">prioridade na triagem</p>
+        <p class="util-texto">Sangramento, convulsão ou animal que não respira passa na frente de qualquer outro sinal.</p>
+      </li>
+      <li class="util-cartao">
+        <p class="util-topo">sem telefone</p>
+        <p class="util-titulo">triagem em 1 minuto</p>
+        <p class="util-texto">Descreva o que está acontecendo e veja o especialista e o horário livre dele.</p>
+      </li>
+    </ul>
   </section>
 
   <section class="confianca" aria-labelledby="confianca-titulo">
@@ -175,6 +207,7 @@
 
 <footer class="rodape">
   <p>Clínica Vila Animal · demonstração · nenhum dado é real</p>
+  <p>Fotos: Wikimedia Commons — <a href="CREDITS.md">ver créditos</a></p>
   <p><a href="#duvidas">dúvidas</a> · <a href="painel.html">painel</a> · <a href="#topo">topo</a></p>
 </footer>
 

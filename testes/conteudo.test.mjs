@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -98,23 +98,56 @@ test("nem ficha nem FAQ prometem cura, garantia ou dispensam consulta", () => {
 });
 
 test("a faixa de confiança cobre os itens de clínica e marca todo número como exemplo", () => {
-  const { CONFIANCA } = carregar();
+  const { CONFIANCA, ESPECIALIDADES } = carregar();
   const rotulos = CONFIANCA.map((c) => c.rotulo).join(" | ");
-  for (const preciso of ["responsável técnico", "atendimentos por mês", "especialidades", "convênio", "emergência", "avaliação"]) {
+  for (const preciso of ["responsável técnico", "atendimentos|consultas", "especialidades", "convênio", "emergência", "avaliação"]) {
     assert.match(rotulos, new RegExp(preciso, "i"), `falta o item "${preciso}"`);
   }
   const responsavel = CONFIANCA.find((c) => /responsável técnico/i.test(c.rotulo));
-  assert.match(responsavel.valor, /CRMV-SP 00\.00\d \(fictício\)/, "CRMV do responsável não está marcado como fictício");
+  assert.match(responsavel.unidade, /CRMV-SP[^·]*fictício/i, "CRMV do responsável não está marcado como fictício");
 
   for (const c of CONFIANCA) {
+    assert.ok(String(c.numero).trim().length > 0, `número vazio em "${c.rotulo}"`);
+    assert.ok(String(c.unidade).trim().length > 0, `unidade vazia em "${c.rotulo}"`);
     if (c.conta !== undefined) {
       // número que sai do próprio dado do site não é exemplo: é contagem conferível
-      assert.ok(String(c.valor).startsWith(String(c.conta) + " "), `contagem divergente em "${c.rotulo}"`);
+      assert.equal(Number(c.numero), c.conta, `contagem divergente em "${c.rotulo}"`);
       continue;
     }
-    if (/\d/.test(c.valor)) {
-      assert.match(c.valor, /exemplo|fictício/i, `número sem marca de exemplo em "${c.rotulo}": ${c.valor}`);
+    if (/\d/.test(c.numero + c.unidade)) {
+      assert.match(c.numero + " " + c.unidade, /exemplo|fictício/i,
+        `número sem marca de exemplo em "${c.rotulo}": ${c.numero} ${c.unidade}`);
     }
+  }
+  assert.equal(Number(CONFIANCA.find((c) => c.conta !== undefined).numero), ESPECIALIDADES.length);
+});
+
+test("toda foto usada existe nos dois tamanhos, pesa até 150 KB e tem dimensão declarada", () => {
+  const { CASOS, VETS } = carregar();
+  const bases = [...VETS.map((v) => v.foto), ...CASOS.map((c) => c.foto)];
+  assert.equal(bases.length, 11);
+  for (const base of bases) {
+    for (const largura of [400, 800]) {
+      const arq = join(raiz, `${base}-${largura}.jpg`);
+      assert.ok(existsSync(arq), `falta a imagem ${base}-${largura}.jpg`);
+      const kb = statSync(arq).size / 1024;
+      assert.ok(kb <= 150, `${base}-${largura}.jpg tem ${kb.toFixed(0)} KB`);
+    }
+  }
+  // toda foto de card precisa de alt próprio, e nenhum alt pode dizer que a foto é do caso
+  for (const c of CASOS) {
+    assert.match(c.fotoAlt, /foto ilustrativa/i, `caso ${c.id} sem alt de foto ilustrativa`);
+    assert.match(c.fotoAlt, /não é o animal do caso|não são as aves/i, `caso ${c.id}: alt não desmente o vínculo`);
+  }
+  for (const v of VETS) assert.match(v.fotoAlt, /foto ilustrativa/i, `vet ${v.id} sem alt de foto ilustrativa`);
+
+  const html = readFileSync(join(raiz, "index.html"), "utf8");
+  const imgs = html.match(/<img[^>]*>/g) || [];
+  assert.ok(imgs.length >= 1, "index.html sem imagem de hero");
+  for (const tag of imgs) {
+    assert.match(tag, /width="\d+"/, `img sem width declarado: ${tag.slice(0, 60)}`);
+    assert.match(tag, /height="\d+"/, `img sem height declarado: ${tag.slice(0, 60)}`);
+    assert.match(tag, /alt="/, `img sem alt: ${tag.slice(0, 60)}`);
   }
 });
 
