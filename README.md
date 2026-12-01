@@ -1,36 +1,55 @@
-# Vila Animal — demonstração de site para clínica veterinária
+# Clínica Vila Animal — demonstração
 
-Protótipo de site para clínicas veterinárias no Brasil: cada profissional tem especialidade declarada e agenda própria, o cliente marca horário sem duplicar vaga, e uma triagem automática lê o sintoma e encaminha para o veterinário certo.
+Site de clínica veterinária com **especialidade por profissional**, agenda própria e
+**triagem que encaminha** o cliente ao veterinário certo. Todo o conteúdo é
+**fictício**: clínica, veterinários, CRMV, endereço e agenda existem só para demonstrar
+o fluxo. Não é atendimento veterinário e não substitui consulta.
 
-**Tudo aqui é fictício.** Clínica, veterinários, CRMV, preços e leads são dados de demonstração; nenhum nome real de clínica ou profissional. A triagem **não dá diagnóstico, não prescreve e não promete cura** — ela encaminha.
+## Como rodar
 
-## Arquivos
+```bash
+npm run dev          # python3 -m http.server 8110
+npm test             # 24 testes (agenda + triagem)
+node tools-medir.mjs "file://$PWD/"   # mede 320/390/768/1280/1440 nas duas páginas
+```
 
-| Arquivo | O que é |
+Sem build, sem dependência de npm, sem serviço externo. Tudo fica no `localStorage`
+deste navegador.
+
+## O que existe
+
+| Peça | Arquivo | O que faz |
+|---|---|---|
+| Dados fictícios | `data.js` | 5 veterinários com especialidade, espécies atendidas e grade própria |
+| Agenda | `agenda.js` | grade de 40 min, **nunca dois horários iguais** no mesmo veterinário/dia/hora |
+| Triagem | `triagem.js` | regras sintoma → especialidade, emergência primeiro, sem diagnóstico |
+| Página | `index.html` + `app.js` | triagem, agenda, marcação e confirmação |
+| Painel | `painel.html` + `painel.js` | leads (texto relatado, destino, urgência, se marcou) |
+| Medição | `tools-medir.mjs` | overflow e alvo de 44×44 por largura, via Chromium local |
+
+## Regras da triagem
+
+- Não dá diagnóstico, não prescreve, não promete cura: **encaminha**. O aviso aparece
+  em toda resposta.
+- Emergência (atropelamento, sangramento, convulsão, não respira, não urina) vence
+  qualquer outro sinal do texto.
+- Espécie silvestre/exótica é porta dura: generalista não atende a espécie.
+- Sem sinal reconhecido → clínica geral, dizendo que não reconheceu.
+- 100% por regras, no navegador. Sem chave de LLM e sem chamada externa: linguagem
+  natural de verdade **não** está implementada (não há integração fingida).
+
+## Medido (01/12/2026)
+
+| Métrica | Resultado |
 |---|---|
-| `index.html` | site: apresentação, veterinários com especialidade, marcação e triagem |
-| `painel.html` | painel de resumo e leads da demonstração |
-| `style.css` | todo o estilo, no sistema de `OpenBot/Shared/design` |
-| `data.js` | 5 veterinários fictícios, especialidades, agenda e regras de triagem |
-| `agenda.js` | grade de 40 min por profissional e dia; recusa horário ocupado |
-| `triagem.js` | sintoma → especialidade; emergência vence; espécie exótica é porta dura |
-| `app.js` | liga tela, marcação e triagem |
-| `painel.js` | resumo e leads |
-| `testes/` | `agenda.test.mjs` e `triagem.test.mjs` (`npm test`) |
-| `tools-medir.mjs` | mede overflow, alvo menor que 44×44 e imagem quebrada |
+| Overflow horizontal | 0 px em 320/390/768/1280/1440, nas duas páginas |
+| Alvos de toque < 44×44 | 0 |
+| Contraste corpo sobre creme | 15,29:1 (acento 5,88:1; secundário 5,43:1) |
+| Testes | 24/24 |
+| Duplicata de horário | recusada (`ocupado`) e o botão fica travado com o rótulo "ocupado" |
 
-Sem build, sem framework, sem dependência: abrir `index.html` basta.
+## O que é fictício
 
-## Medido em 01/12/2026
-
-| Largura | overflow | alvos < 44×44 | imagem quebrada |
-|---|---|---|---|
-| 320 · 390 · 768 · 1280 · 1440 | 0 | 0 | 0 |
-
-Nas duas páginas. Testes: **24/24** (11 de agenda, 13 de triagem).
-
-## O que não existe ainda
-
-- Triagem por modelo de linguagem: hoje é por regras (sintoma → especialidade). Ligar um LLM exige chave e custo — ninguém gastou chave.
-- Persistência: os leads vivem na memória da página; recarregar zera.
-- Publicação: nada publicado, o projeto roda local.
+Clínica, nome, cidade, telefone, os 5 veterinários, os CRMV (numerados `00.001` a
+`00.005` e marcados "(fictício)"), a agenda semeada e os "pacientes de exemplo".
+Nenhum nome de clínica real foi usado.

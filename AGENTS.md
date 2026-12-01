@@ -1,25 +1,77 @@
-# vet-vila-animal — instruções para quem mexer aqui
+# AGENTS.md — Clínica Vila Animal (demonstração)
 
-Demonstração de site para clínica veterinária, pedida pelo Felipe em 01/12/2026:
-*"no site do bloomwellness vc utilize ele de inspiração mas faça um site para veterinários aqui no brasil onde cada um vai ter a sua especialidade e vai ser possível marcar horário com eles, com uma característica única e atrativa para clientes, e também ter uma ia no site de respostas automáticas para quando o usuário estiver precisando de tais cuidados ser enviados para profissionais específicos"*.
+Contrato deste projeto. Ler antes de mexer.
 
-## Sistema visual
+## 1. Padrão visual: temperatura do ramo
 
-Vem de `/home/emporio-ferreira/OpenBot/Shared/design/AGENTS.md`: papel quente `#f3efe6`, tinta `#14120f`, acento único carimbo `#cf3f2a`, Space Grotesk + IBM Plex Mono servidas de `fonts/` no próprio projeto (sem CDN), raio 0, fio de 1–2 px, mono em todo dado. O motivo próprio desta página é **ficha de atendimento**.
+Fonte: `/home/emporio-ferreira/OpenBot/Shared/design/AGENTS.md`, seção
+**"Temperatura por ramo"** (reescrita em 01/12/2026 depois da correção do Felipe:
+*"um site de veterinário não pode ter a mesma estética de um site de peças, nem do
+portfólio"*).
 
-Inspiração estrutural: `FelipeFeerreira/bloom-wellness` (marcação, painel de leads, horários ao vivo). Nada de texto, marca, imagem ou cor dele.
+| Item | Valor neste site |
+|---|---|
+| Temperatura | clínica acolhedora |
+| Base | `#fbf7f0` creme |
+| Acento único | `#2f6b52` verde-sálvia |
+| Display | Fraunces (serifada, calorosa), variável, self-hosted em `fonts/` |
+| Dado | IBM Plex Mono em número, rótulo, data, tag e rodapé |
+| Raio | 12px — único site do conjunto autorizado a canto suave |
+| Motivo | ficha de atendimento com cantos suaves |
+| Espaçamento | respiro generoso (`--section` maior que no portfólio) |
 
-## Regras duras
+**Por quê:** quem chega está com um bicho doente e com medo. Frieza de cupom fiscal
+(raio 0, numeral gigante, carimbo vermelho) é a linguagem do portfólio, não de clínica.
 
-- **Dado fictício declarado**: clínica, veterinários, CRMV, preço e lead são demonstração; dizer isso em toda tela que mostrar nome. Nunca usar nome de clínica real nem CRMV real.
-- **Triagem não é diagnóstico**: não prescreve, não promete cura, não pede exame. Emergência sempre encaminha para clínica geral e orienta atendimento imediato.
-- Nenhum serviço pago sem o Felipe autorizar: sem chave de LLM, sem API, sem cobrança.
-- Número sem medição não entra na página.
-- Alvo clicável com no mínimo 44×44; o link "pular para o conteúdo" é off-screen de propósito e não conta como overflow.
+### O que não muda (vale para todos os sites)
 
-## Conferir antes de publicar
+- Um acento só por site; sem segundo acento decorativo.
+- Mono em **todo** dado; Fraunces no texto e no título.
+- Fio (1px) em vez de sombra. Sem gradiente. Sem vidro fosco. Sem emoji de ícone.
+- Alvo de toque ≥ 44×44.
+- Contraste ≥ 4,5:1 no corpo (medido, não estimado).
+- Número só entra com medição registrada.
+- Fontes self-hosted; **nunca** CDN de fonte.
+- Se dois sites do conjunto ficarem parecidos de longe, um dos dois está errado.
+
+## 2. Conteúdo é fictício, e isso aparece na tela
+
+- Clínica, endereço, telefone, veterinários, CRMV e agenda são fictícios.
+- Faixa fixa sob a barra em **toda** página: "Clínica, veterinários, CRMV e agenda são
+  fictícios".
+- CRMV sempre com "(fictício)" e número `00.00x`.
+- Nunca usar nome, CRMV ou endereço de clínica real.
+
+## 3. Triagem: encaminha, não trata
+
+- Proibido: diagnóstico, prescrição, dose, promessa de cura, "é só", "não precisa ir".
+- Obrigatório: dizer em que sinais se baseou, dizer que não é diagnóstico e oferecer o
+  horário do especialista.
+- Emergência tem prioridade sobre qualquer contagem de sintoma.
+- Espécie silvestre/exótica é porta dura (generalista não atende a espécie).
+- Texto sem sinal reconhecido cai em clínica geral **dizendo** que não reconheceu.
+- Sem chave de LLM: a triagem é por regras. Não inventar integração, não simular
+  resposta de modelo.
+
+## 4. Agenda
+
+- Grade de 40 minutos; um veterinário, um dia, um horário: **um** agendamento.
+- Recusa tem motivo com texto para a tela (`MOTIVO_TEXTO`).
+- Horário ocupado aparece travado no botão, não só no aviso.
+- Nunca apagar histórico de marcação para "liberar" horário: cancelar devolve o horário
+  e a linha sai da lista só a pedido de quem marcou.
+
+## 5. Medir antes de dizer pronto
 
 ```bash
-npm test                     # 24/24 (24 testes: 11 de agenda, 13 de triagem)
-node tools-medir.mjs "file://$PWD/"   # overflow 0 e below44 [] em 320/390/768/1280/1440
+npm test                              # 24 casos: agenda (11) + triagem (13)
+node tools-medir.mjs "file://$PWD/"   # 0 overflow e 0 alvo <44 em 5 larguras × 2 páginas
 ```
+
+Os números do README só mudam com medição nova; data junto.
+
+## 6. Limites
+
+- Não publicar, não fazer deploy, não gastar chave de serviço pago sem o Felipe aprovar.
+- Não mexer no Bloom original, no portfólio, no PDV, no Polymathes nem no site de peças.
+- Dados ficam no `localStorage` da demonstração; nada de banco de produção.
