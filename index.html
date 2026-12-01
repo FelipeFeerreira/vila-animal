@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clínica Vila Animal — demonstração de agendamento veterinário</title>
+<meta name="description" content="Demonstração de site veterinário: especialidade por profissional, agenda própria e triagem que encaminha para quem atende. Clínica, veterinários e CRMV são fictícios." />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cf3f2a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23f3efe6'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="pular" href="#atende">Pular para a lista de veterinários</a>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="#topo">
+      <span class="marca-nome">Vila Animal</span>
+      <span class="marca-tag">demonstração</span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#atende">01 quem atende</a>
+      <a href="#triagem">02 triagem</a>
+      <a href="#agenda">03 agenda</a>
+      <a href="painel.html">04 painel</a>
+    </nav>
+    <a class="btn btn-cheio btn-barra" href="#agenda">Marcar consulta</a>
+  </div>
+  <p class="faixa-ficticia">Clínica, veterinários, CRMV e agenda são <strong>fictícios</strong> — página de demonstração, sem atendimento real.</p>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-txt">
+      <p class="rotulo">Clínica veterinária · Campinas fictícia</p>
+      <h1 id="hero-titulo" class="hero-titulo">
+        <span>Clínica Vila Animal</span>
+        <span class="hero-meio">cada bicho com o veterinário de quem entende</span>
+        <span class="hero-acento">triagem antes da fila</span>
+      </h1>
+      <p class="hero-frase">
+        Você descreve o que está acontecendo; a triagem diz qual especialista atende
+        aquele caso e mostra o horário livre dele. Sem senha, sem esperar no telefone.
+      </p>
+      <div class="hero-acoes">
+        <a class="btn btn-cheio" href="#triagem">Começar pela triagem</a>
+        <a class="btn btn-linha" href="#agenda">Ver a agenda</a>
+      </div>
+    </div>
+
+    <aside class="ficha" aria-label="Ficha do dia">
+      <p class="ficha-topo">FICHA DO DIA</p>
+      <dl class="ficha-corpo">
+        <div><dt>especialistas</dt><dd>5</dd></div>
+        <div><dt>áreas</dt><dd>6</dd></div>
+        <div><dt>consulta</dt><dd>40 min</dd></div>
+        <div><dt>agenda</dt><dd id="fichaDias">7 dias</dd></div>
+        <div><dt>próximo livre</dt><dd id="fichaProximo">—</dd></div>
+      </dl>
+      <p class="ficha-pe">DEMONSTRAÇÃO · DADOS FICTÍCIOS</p>
+    </aside>
+  </section>
+
+  <section id="atende" class="secao" aria-labelledby="atende-titulo">
+    <p class="numeral" aria-hidden="true">01</p>
+    <div class="secao-corpo">
+      <h2 id="atende-titulo">Quem atende</h2>
+      <p class="linha-fina">Cada profissional com a especialidade declarada e agenda própria. O horário mostrado é o primeiro livre dele.</p>
+      <ul id="listaVets" class="vets"></ul>
+    </div>
+  </section>
+
+  <section id="triagem" class="secao" aria-labelledby="triagem-titulo">
+    <p class="numeral" aria-hidden="true">02</p>
+    <div class="secao-corpo">
+      <h2 id="triagem-titulo">Triagem</h2>
+      <p class="linha-fina">
+        Conte o que está acontecendo, com suas palavras. A triagem reconhece os sinais e
+        encaminha para a especialidade — <strong>não é diagnóstico, nem receita</strong>.
+        Processamento por regras, dentro do navegador: nada é enviado para fora.
+      </p>
+
+      <form id="formTriagem" class="triagem-form">
+        <label class="campo">
+          <span class="campo-rotulo">O que está acontecendo?</span>
+          <textarea id="triagemTexto" rows="3" maxlength="400" placeholder="ex.: meu cão está mancando da pata traseira desde ontem"></textarea>
+        </label>
+        <div class="triagem-acoes">
+          <button class="btn btn-cheio" type="submit">Ver quem atende</button>
+          <span class="contador" id="triagemContador">0/400</span>
+        </div>
+      </form>
+      <div id="triagemResultado" class="triagem-saida" aria-live="polite"></div>
+      <p class="nota-campo">Exemplos: "gata urinando fora da caixa", "papagaio não come", "cão com sopro e cansaço".</p>
+    </div>
+  </section>
+
+  <section id="agenda" class="secao" aria-labelledby="agenda-titulo">
+    <p class="numeral" aria-hidden="true">03</p>
+    <div class="secao-corpo">
+      <h2 id="agenda-titulo">Marcar horário</h2>
+      <p class="linha-fina">Escolha o profissional, o dia e o horário. Horário ocupado aparece travado — a agenda não aceita dois no mesmo lugar.</p>
+
+      <div class="agenda-grade">
+        <div class="agenda-escolha">
+          <label class="campo">
+            <span class="campo-rotulo">Veterinário</span>
+            <select id="selVet"></select>
+          </label>
+          <div class="dias" id="dias" role="tablist" aria-label="Próximos dias"></div>
+          <ul class="horarios" id="horarios"></ul>
+        </div>
+
+        <form class="marcar" id="formMarcar" novalidate>
+          <p class="marcar-topo">Reserva</p>
+          <p class="marcar-escolha" id="marcarEscolha">Escolha um horário livre ao lado.</p>
+          <label class="campo"><span class="campo-rotulo">Seu nome</span><input id="mNome" maxlength="60" autocomplete="name" /></label>
+          <label class="campo"><span class="campo-rotulo">Telefone ou e-mail</span><input id="mContato" maxlength="60" autocomplete="tel" /></label>
+          <label class="campo"><span class="campo-rotulo">Animal e espécie</span><input id="mAnimal" maxlength="40" placeholder="ex.: Thor, cão" /></label>
+          <label class="campo"><span class="campo-rotulo">Motivo (opcional)</span><input id="mMotivo" maxlength="160" placeholder="ex.: mancando da pata" /></label>
+          <button class="btn btn-cheio" type="submit">Confirmar horário</button>
+          <p class="aviso" id="marcarAviso" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="marcacoes" class="marcacoes"></div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="painel-titulo">
+    <p class="numeral" aria-hidden="true">04</p>
+    <div class="secao-corpo">
+      <h2 id="painel-titulo">Painel de leads</h2>
+      <p class="linha-fina">
+        Toda triagem e toda marcação viram linha no painel: quem procurou, o que relatou,
+        para qual especialidade foi encaminhado e se marcou. Fica no navegador desta demonstração.
+      </p>
+      <p><a class="btn btn-linha" href="painel.html">Abrir o painel</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Clínica Vila Animal · demonstração · nenhum dado é real</p>
+  <p><a href="painel.html">painel</a> · <a href="#topo">topo</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="agenda.js"></script>
+<script src="triagem.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
